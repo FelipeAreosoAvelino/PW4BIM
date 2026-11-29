@@ -61,6 +61,7 @@ include HEADER_TEMPLATE;
                 <th>COREN</th>
                 <th>Telefone</th>
                 <th>Atualizado em</th>
+                <th>Foto</th>
                 <th>Opções</th>
             </tr>
         </thead>
@@ -73,6 +74,19 @@ include HEADER_TEMPLATE;
                         <td><?php echo e($enf['coren']); ?></td>
                         <td><?php echo e(telefone($enf['phone'])); ?></td>
                         <td><?php echo e(formatData($enf['modified'], "d/m/Y - H:i:s")); ?></td>
+                        <td>
+                            <?php if (!empty($enf['foto'])): ?>
+                                <img
+                                    src="<?php echo e(IMG_URL . $enf['foto']); ?>"
+                                    class="user-photo shadow"
+                                    alt="Foto de <?php echo e($enf['nome']); ?>">
+                            <?php else: ?>
+                                <div class="user-photo shadow d-flex align-items-center justify-content-center bg-light text-muted"
+                                    title="Sem foto">
+                                    <i class="fa-regular fa-user"></i>
+                                </div>
+                            <?php endif; ?>
+                        </td>
                         <td class="actions text-end">
                             <a href="view.php?id=<?php echo (int) $enf['id']; ?>" class="btn btn-sm btn-crud-view"><i
                                     class="fa fa-eye"></i> Visualizar</a>
@@ -89,7 +103,7 @@ include HEADER_TEMPLATE;
                 <?php endforeach; ?>
             <?php else: ?>
                 <tr>
-                    <td colspan="6">Nenhum registro encontrado.</td>
+                    <td colspan="7">Nenhum registro encontrado.</td>
                 </tr>
             <?php endif; ?>
         </tbody>
