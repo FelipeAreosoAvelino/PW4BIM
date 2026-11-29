@@ -1,88 +1,112 @@
 <?php
-include "config.php";
-include DBAPI;
+require_once("function.php"); // já exige login
+index();
 include HEADER_TEMPLATE;
-$erro = null;
-try {
-    $db = open_database();
-} catch (Exception $e) {
-    $erro = $e->getMessage();
-}
 ?>
 
-<h1>Dashboard</h1>
-<hr>
+<header>
+    <div class="row">
+        <div class="col-sm-6">
+            <h1>Enfermeiros</h1>
 
-<?php if (!$erro): ?>
+            <form action="index.php" method="post" class="search-bar d-flex align-items-center gap-2">
+                <input
+                    type="text"
+                    name="enfermeiros"
+                    maxlength="80"
+                    value="<?php echo e($_POST['enfermeiros'] ?? ''); ?>"
+                    placeholder="Pesquisar enfermeiro pelo nome..."
+                    class="form-control">
 
-    <div class="action-grid">
-        <a href="enfermeiros/add.php" class="action-card action-card--primary">
-            <i class="fa-solid fa-user-plus"></i>
-            <p>Novo Enfermeiro</p>
-        </a>
+                <button type="submit" class="btn btn-crud-primary">
+                    <i class="fas fa-search"></i><span>Pesquisar</span>
+                </button>
 
-        <a href="enfermeiros" class="action-card">
-            <i class="fa-solid fa-user-group"></i>
-            <p>Enfermeiros</p>
-        </a>
+                <a href="index.php" class="btn btn-crud-secondary">
+                    Limpar
+                </a>
+            </form>
+        </div>
 
-
-        <a href="customers/add.php" class="action-card">
-            <div class="row">
-                <div class="col-xs-12 text-center">
-                    <i class="fa fa-user-plus fa-5x"></i>
-                </div>
-                <div class="col-xs-12 text-center">
-                    <p>Novo Cliente</p>
-                </div>
-            </div>
-        </a>
-
-        <a href="customers" class="action-card">
-            <div class="row">
-                <div class="col-xs-12 text-center">
-                    <i class="fa fa-user-group fa-5x"></i>
-                </div>
-                <div class="col-xs-12 text-center">
-                    <p>Clientes</p>
-                </div>
-            </div>
-        </a>
-        <?php if (isset($_SESSION['nivel']) && $_SESSION['nivel'] === 'admin'): ?>
-            <a href="usuarios/add.php" class="action-card">
-                <div class="row">
-                    <div class="col-xs-12 text-center">
-                        <i class="fa fa-user-gear fa-5x"></i>
-                    </div>
-                    <div class="col-xs-12 text-center">
-                        <p>Novo Usuário</p>
-                    </div>
-                </div>
+        <div class="col-sm-6 d-flex justify-content-end align-items-end gap-2">
+            <?php if (is_logged()): ?>
+            <a class="btn btn-crud-primary" href="add.php">
+                <i class="fa-solid fa-user-plus"></i> Novo Enfermeiro
             </a>
+            <?php endif; ?>
 
-            <a href="usuarios" class="action-card">
-                <div class="row">
-                    <div class="col-xs-12 text-center">
-                        <i class="fa fa-users-gear fa-5x"></i>
-                    </div>
-                    <div class="col-xs-12 text-center">
-                        <p>Usuários</p>
-                    </div>
-                </div>
+            <a class="btn btn-crud-secondary" href="index.php">
+                <i class="fa-solid fa-refresh"></i> Atualizar
             </a>
-        <?php endif; ?>
-    </div> 
-
-
-<?php else: ?>
-    <div class="alert alert-danger" role="alert">
-        <p>
-            <b>ERRO:</b> Não foi possível Conectar ao Banco de Dados!<br>
-            <?= $erro; ?>
-            <?php //echo $erro; 
-            ?>
-        </p>
+        </div>
     </div>
+</header>
+
+<?php if (!empty($_SESSION['message'])): ?>
+    <div class="alert alert-<?php echo e($_SESSION['type'] ?? 'info'); ?> alert-dismissible" role="alert">
+        <?php echo e($_SESSION['message']); ?>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    <?php clear_messages(); ?>
 <?php endif; ?>
 
+<hr>
+
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th width="30%">Nome</th>
+                <th>COREN</th>
+                <th>Telefone</th>
+                <th>Atualizado em</th>
+                <th>Foto</th>
+                <th>Opções</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php if ($enfermeiros): ?>
+                <?php foreach ($enfermeiros as $enf): ?>
+                    <?php $foto = !empty($enf['foto']) ? $enf['foto'] : 'semimagem.svg'; ?>
+                    <tr>
+                        <td><?php echo (int) $enf['id']; ?></td>
+                        <td><?php echo e($enf['nome']); ?></td>
+                        <td><?php echo e($enf['coren']); ?></td>
+                        <td><?php echo e(telefone($enf['phone'])); ?></td>
+                        <td><?php echo e(formatData($enf['modified'], "d/m/Y - H:i:s")); ?></td>
+                        <td>
+                            <img
+                                src="<?php echo e(IMG_URL . $foto); ?>"
+                                class="user-photo shadow"
+                                alt="Foto de <?php echo e($enf['nome']); ?>">
+                        </td>
+                        <td class="actions text-end">
+                            <a href="view.php?id=<?php echo (int) $enf['id']; ?>" class="btn btn-sm btn-crud-view"><i
+                                    class="fa fa-eye"></i> Visualizar</a>
+                            <?php if (is_logged()): ?>
+                            <a href="edit.php?id=<?php echo (int) $enf['id']; ?>" class="btn btn-sm btn-crud-edit"><i
+                                    class="fa fa-pencil"></i> Editar</a>
+                            <a href="#" class="btn btn-sm btn-crud-delete" data-bs-toggle="modal"
+                                data-bs-target="#delete-modal" data-id="<?php echo (int) $enf['id']; ?>">
+                                <i class="fa fa-trash"></i> Excluir
+                            </a>
+                            <?php endif; ?>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <tr>
+                    <td colspan="7">Nenhum registro encontrado.</td>
+                </tr>
+            <?php endif; ?>
+        </tbody>
+    </table>
+</div>
+
+<?php
+$modal_titulo = 'Excluir Enfermeiro';
+$modal_texto  = 'Deseja realmente excluir este enfermeiro?';
+if (is_logged()) { include "modal.php"; }
+?>
 <?php include FOOTER_TEMPLATE; ?>
