@@ -155,7 +155,7 @@ $u = $usuario ?? [];
                     pattern="[A-Za-z0-9_.@\-]{3,50}"
                     autocomplete="username"
                     value="<?php echo e($u['user'] ?? ''); ?>"
-                    placeholder="Escolha um usuário sem acentos">
+                    placeholder="Escolha um usuário">
             </div>
 
             <!-- Senha -->

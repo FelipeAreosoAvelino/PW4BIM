@@ -1,17 +1,17 @@
 <?php
-const DB_NAME = "wda_crud";
+const DB_NAME = "if0_43546280_wda_crud";
 
-define('DB_USER', 'root');
+define('DB_USER', 'if0_43546280');
 
-define('DB_PASSWORD', '');
+define('DB_PASSWORD', 'ibPuw0c5PV');
 
-define('DB_HOST', 'localhost');
+define('DB_HOST', 'sql104.infinityfree.com');
  
 if ( !defined('ABSPATH') )
 	define('ABSPATH', dirname(__FILE__) . '/');
  
 if ( !defined('BASEURL') )
-	define('BASEURL', '/PW4BIM/');
+	define('BASEURL', '/');
 	
 if ( !defined('DBAPI') )
 	define("DBAPI", ABSPATH . 'inc/database.php');
