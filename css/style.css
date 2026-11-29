@@ -262,9 +262,26 @@ hr {
     vertical-align: middle;
 }
 
+/* Coluna "Opções": ocupa só a largura dos botões, e o título fica
+   centralizado em cima deles */
+.table thead th:last-child,
+.table td.actions {
+    width: 1%;
+}
+
+.table thead th:last-child {
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    .table td.actions {
+        white-space: nowrap;
+    }
+}
+    
 .table-hover tbody tr:hover {
     background-color: var(--teal-dim);
-}
+}   
 
 .table-responsive {
     -webkit-overflow-scrolling: touch;

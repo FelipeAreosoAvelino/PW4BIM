@@ -183,7 +183,7 @@ function receber_foto()
 
 
 /**
- * Apaga uma foto da pasta fotos/ (ignora vazio e a imagem padrão).
+ * Apaga uma foto da pasta img/ (ignora vazio e a imagem padrão).
  */
 
 function apagar_foto($nome)

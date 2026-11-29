@@ -47,7 +47,7 @@ include(HEADER_TEMPLATE);
             <label>Foto Atual</label>
             <div class="photo-preview" id="foto-preview">
                 <?php if (!empty($usuario['foto'])): ?>
-                    <img src="<?php echo e(IMG_URL . $usuario['foto']); ?>" alt="Foto atual">
+                    <img src="<?php echo e(IMG_URL . $usuario['foto']); ?>" alt="Foto de <?php echo e($usuario['nome']); ?>">
                 <?php else: ?>
                     <i class="fa-regular fa-image"></i>
                     <span>Sem Imagem</span>
