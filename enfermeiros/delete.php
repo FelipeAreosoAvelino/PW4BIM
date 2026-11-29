@@ -1,6 +1,7 @@
 <?php
 // esse é o delete.php (enfermeiros)
-require_once("function.php"); // já exige login
+require_once("function.php");
+require_login(); // excluir exige login (qualquer nível)
 
 // Só exclui com ID e token CSRF válidos
 if (isset($_GET['id']) && csrf_check($_GET['token'] ?? null)) {

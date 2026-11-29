@@ -4,8 +4,7 @@ ob_start(); // output buffer aberto, para não dar erro de header location
 require_once('../config.php');
 require_once(DBAPI);
 
-// Todo o módulo de enfermeiros exige login (qualquer nível, não só admin)
-require_login();
+// Listar e visualizar são públicos. add(), edit() e delete() exigem login.
 
 $enfermeiros = null;
 $enfermeiro = null;
@@ -127,6 +126,8 @@ function add()
 {
     global $enfermeiro;
 
+    require_login(); // cadastrar/editar/excluir exigem login (qualquer nível)
+
     if (empty($_POST['enfermeiro'])) {
         return;
     }
@@ -158,6 +159,8 @@ function add()
 function edit()
 {
     global $enfermeiro;
+
+    require_login(); // cadastrar/editar/excluir exigem login (qualquer nível)
 
     if (!isset($_GET['id']) || (int) $_GET['id'] <= 0) {
         header("Location: index.php");
@@ -213,6 +216,8 @@ function edit()
  */
 function delete($id = null)
 {
+    require_login(); // cadastrar/editar/excluir exigem login (qualquer nível)
+
     $id = (int) $id;
     $enfermeiro = find('enfermeiros', $id);
 

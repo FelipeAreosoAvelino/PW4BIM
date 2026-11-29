@@ -29,9 +29,11 @@ include HEADER_TEMPLATE;
         </div>
 
         <div class="col-sm-6 d-flex justify-content-end align-items-end gap-2">
+            <?php if (is_logged()): ?>
             <a class="btn btn-crud-primary" href="add.php">
                 <i class="fa-solid fa-user-plus"></i> Novo Cliente
             </a>
+            <?php endif; ?>
 
             <a class="btn btn-crud-secondary" href="index.php">
                 <i class="fa-solid fa-refresh"></i> Atualizar
@@ -74,12 +76,14 @@ include HEADER_TEMPLATE;
                         <td class="actions text-end">
                             <a href="view.php?id=<?php echo (int) $c['id']; ?>" class="btn btn-sm btn-crud-view"><i
                                     class="fa fa-eye"></i> Visualizar</a>
+                            <?php if (is_logged()): ?>
                             <a href="edit.php?id=<?php echo (int) $c['id']; ?>" class="btn btn-sm btn-crud-edit"><i
                                     class="fa fa-pencil"></i> Editar</a>
                             <a href="#" class="btn btn-sm btn-crud-delete" data-bs-toggle="modal" data-bs-target="#delete-modal"
                                 data-id="<?php echo (int) $c['id']; ?>">
                                 <i class="fa fa-trash"></i> Excluir
                             </a>
+                            <?php endif; ?>
                         </td>
                     </tr>
                 <?php endforeach; ?>
@@ -95,6 +99,6 @@ include HEADER_TEMPLATE;
 <?php
 $modal_titulo = 'Excluir Cliente';
 $modal_texto  = 'Deseja realmente excluir este cliente?';
-include "modal.php";
+if (is_logged()) { include "modal.php"; }
 ?>
 <?php include FOOTER_TEMPLATE; ?>

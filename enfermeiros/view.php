@@ -63,9 +63,11 @@ include(HEADER_TEMPLATE);
             <a href="index.php" class="btn btn-crud-secondary">
                 <i class="fa-solid fa-rotate-left"></i> Voltar
             </a>
+            <?php if (is_logged()): ?>
             <a href="edit.php?id=<?php echo (int) $enfermeiro['id']; ?>" class="btn btn-crud-primary">
                 <i class="fa-solid fa-pencil"></i> Editar
             </a>
+            <?php endif; ?>
         </div>
     </div>
 </div>

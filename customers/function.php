@@ -4,6 +4,7 @@ ob_start(); // output buffer aberto, para não dar erro de header location
 require_once('../config.php');
 require_once(DBAPI);
 
+// Listar e visualizar são públicos. add(), edit() e delete() exigem login.
 $customers = null;
 $customer = null;
 
@@ -120,6 +121,8 @@ function add()
 {
     global $customer;
 
+    require_login(); // cadastrar/editar/excluir exigem login (qualquer nível)
+
     if (empty($_POST['customer'])) {
         return;
     }
@@ -151,6 +154,8 @@ function add()
 function edit()
 {
     global $customer;
+
+    require_login(); // cadastrar/editar/excluir exigem login (qualquer nível)
 
     if (!isset($_GET['id']) || (int) $_GET['id'] <= 0) {
         header("Location: index.php");
@@ -206,6 +211,8 @@ function edit()
  */
 function delete($id = null)
 {
+    require_login(); // cadastrar/editar/excluir exigem login (qualquer nível)
+
     $id = (int) $id;
     $cliente = find('customers', $id);
 
