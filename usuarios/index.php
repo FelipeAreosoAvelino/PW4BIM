@@ -15,9 +15,9 @@ include HEADER_TEMPLATE;
             <form action="index.php" method="post" class="search-bar d-flex align-items-center gap-2">
                 <input
                     type="text"
-                    name="usuarios"
+                    name="users"
                     maxlength="80"
-                    value="<?php echo e($_POST['usuarios'] ?? ''); ?>"
+                    value="<?php echo e($_POST['users'] ?? ''); ?>"
                     placeholder="Pesquisar usuário pelo nome..."
                     class="form-control">
 

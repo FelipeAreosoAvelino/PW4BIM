@@ -7,15 +7,15 @@ include HEADER_TEMPLATE;
 <header>
     <div class="row">
         <div class="col-sm-6">
-            <h1>Enfermeiros</h1>
+            <h1>Clientes</h1>
 
             <form action="index.php" method="post" class="search-bar d-flex align-items-center gap-2">
                 <input
                     type="text"
-                    name="enfermeiros"
+                    name="customers"
                     maxlength="80"
-                    value="<?php echo e($_POST['enfermeiros'] ?? ''); ?>"
-                    placeholder="Pesquisar enfermeiro pelo nome..."
+                    value="<?php echo e($_POST['customers'] ?? ''); ?>"
+                    placeholder="Pesquisar cliente pelo nome..."
                     class="form-control">
 
                 <button type="submit" class="btn btn-crud-primary">
@@ -30,7 +30,7 @@ include HEADER_TEMPLATE;
 
         <div class="col-sm-6 d-flex justify-content-end align-items-end gap-2">
             <a class="btn btn-crud-primary" href="add.php">
-                <i class="fa-solid fa-user-plus"></i> Novo Enfermeiro
+                <i class="fa-solid fa-user-plus"></i> Novo Cliente
             </a>
 
             <a class="btn btn-crud-secondary" href="index.php">
