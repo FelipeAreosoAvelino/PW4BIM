@@ -31,6 +31,7 @@ include(HEADER_TEMPLATE);
                 value="<?php echo e($usuario['user']); ?>" disabled>
         </div>
 
+
         <div class="form-group">
             <label for="nivel">Nível de acesso</label>
             <input type="text" class="form-control" id="nivel"
@@ -40,7 +41,13 @@ include(HEADER_TEMPLATE);
         <div class="form-group">
             <label for="created">Cadastrado em</label>
             <input type="text" class="form-control" id="created"
-                value="<?php echo e(formatadata($usuario['created'], 'd/m/Y - H:i')); ?>" disabled>
+                value="<?php echo e(formatdata($usuario['created'], 'd/m/Y - H:i')); ?>" disabled>
+        </div>
+        
+        <div class="form-group">
+            <label for="birthdate">Data de Nascimento</label>
+            <input type="text" class="form-control" id="birthdate"
+                value="<?php echo e(formatData($usuario['birthdate'], 'd/m/Y')); ?>" disabled>
         </div>
 
         <div class="form-group">
