@@ -104,14 +104,22 @@ include HEADER_TEMPLATE;
                                 <i class="fa fa-pencil"></i> Editar
                             </a>
 
-                            <a
-                                href="#"
-                                class="btn btn-sm btn-crud-delete"
-                                data-bs-toggle="modal"
-                                data-bs-target="#delete-modal"
-                                data-usuario="<?php echo (int) $u['id']; ?>">
-                                <i class="fa fa-trash"></i> Excluir
-                            </a>
+                            <?php if ($u['nivel'] === 'admin'): ?>
+                                <span class="d-inline-block" title="Administradores não podem ser excluídos">
+                                    <button type="button" class="btn btn-sm btn-crud-delete" disabled>
+                                        <i class="fa fa-trash"></i> Excluir
+                                    </button>
+                                </span>
+                            <?php else: ?>
+                                <a
+                                    href="#"
+                                    class="btn btn-sm btn-crud-delete"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#delete-modal"
+                                    data-usuario="<?php echo (int) $u['id']; ?>">
+                                    <i class="fa fa-trash"></i> Excluir
+                                </a>
+                            <?php endif; ?>
                         </td>
                     </tr>
 

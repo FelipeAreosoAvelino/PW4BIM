@@ -421,6 +421,9 @@ function view($id = null)
 /**
  * Exclusão de um Usuário  e a foto dele)
  */
+/**
+ * Exclusão de um Usuário (e a foto dele)
+ */
 function delete($id = null)
 {
     $id = (int) $id;
@@ -428,6 +431,9 @@ function delete($id = null)
 
     if (!$usuario) {
         flash("Usuário não encontrado.", "danger");
+    } elseif (($usuario['nivel'] ?? '') === 'admin') {
+        // Administradores nunca podem ser excluídos
+        flash("Administradores não podem ser excluídos.", "danger");
     } elseif ($id === (int) ($_SESSION['id'] ?? 0)) {
         flash("Você não pode excluir o seu próprio usuário.", "danger");
     } elseif (remove("usuarios", $id)) {
